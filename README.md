@@ -1,28 +1,105 @@
 # Student Performance Prediction System
 
-A simple, beginner-friendly machine learning project that predicts whether a
-student is likely to PASS or FAIL using academic and attendance information.
+## Project Title
+**Student Academic Performance Prediction System**
 
-This project was built for an L5 Software Development (SOD) Vacation Innovation
-Challenge. It uses only simple Python code that is easy to read, understand,
-modify, and explain to a teacher.
+## Project Description
+A simple, beginner-friendly machine learning project that predicts whether a student is likely to PASS or FAIL using academic and attendance information.
 
-## Important Notice About the Data
+This project was built for the **L5 Software Development (SOD) Vacation Innovation Challenge — Project One**. It uses only simple Python code that is easy to read, understand, modify, and explain to a teacher.
 
-The dataset used in this project is **synthetic** and generated for
-**educational demonstration purposes only**. It is **not real student evidence**
-and should not be treated as actual academic data. No student names or
-identification numbers are included as model features.
+## Project Objectives
+1. Load student data from a CSV file.
+2. Inspect the dataset (rows, columns, data types).
+3. Identify missing values and duplicated rows.
+4. Clean the dataset.
+5. Display basic statistics.
+6. Create at least three visualizations.
+7. Train a classification model (Decision Tree Classifier).
+8. Predict student results.
+9. Evaluate the model.
+10. Display accuracy, confusion matrix, precision, and recall.
 
 ## Technologies Used
 
-- **Language:** Python 3
-- **Data Processing:** pandas, NumPy
-- **Data Visualization:** Matplotlib
-- **Machine Learning:** scikit-learn
-- **Development Environment:** Jupyter Notebook (or Google Colab)
+| Technology | Purpose |
+|------------|---------|
+| Python 3 | Main programming language |
+| pandas | Loading and managing student data |
+| NumPy | Basic numerical operations |
+| Matplotlib | Creating visualizations |
+| scikit-learn | Training and evaluating the machine learning model |
+| Jupyter Notebook / Google Colab | Development environment |
 
-## Project Structure
+## Dataset Description
+
+**File:** `data/students.csv`
+
+**Type:** Synthetic (fictional) — created for educational demonstration only. Not real student data. No student names or identification numbers are included.
+
+**Records:** 150 students
+
+**Columns:**
+| Column | Description | Type | Role |
+|--------|-------------|------|------|
+| attendance_rate | Percentage of school attendance (0–100) | float | Input feature |
+| study_hours | Average study hours per week | float | Input feature |
+| previous_score | Previous academic score (0–100) | float | Input feature |
+| assignment_completion | Percentage of assignments completed (0–100) | float | Input feature |
+| class_participation | Class participation score (0–100) | float | Input feature |
+| final_result | Whether the student is expected to Pass or Fail | string | Target |
+
+**Target variable:** `final_result` (Pass or Fail)
+
+## Main Project Features
+
+- Load and inspect student data from CSV
+- Check for missing values and duplicate rows
+- Clean and preprocess data for machine learning
+- Display basic statistics using `df.describe()`
+- Three visualizations:
+  1. Bar chart of Pass vs Fail students
+  2. Histogram of attendance rate distribution
+  3. Bar chart of average attendance by Pass/Fail
+- Train a Decision Tree Classifier (80% train, 20% test)
+- Make predictions on test data
+- Evaluate with accuracy, confusion matrix, precision (Fail class), and recall (Fail class)
+
+## Installation and Execution Instructions
+
+### Prerequisites
+- Python 3 installed
+- pip package manager
+
+### Step 1: Open the Project Folder
+Open the project folder in VS Code (or your preferred editor).
+
+### Step 2: Create and Activate Virtual Environment
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install Dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+### Step 4: Launch Jupyter Notebook
+
+```powershell
+jupyter notebook
+```
+
+### Step 5: Open and Run the Notebook
+
+1. Open `notebooks/Student_Performance_Prediction.ipynb`
+2. Run all cells from top to bottom
+3. The notebook has 16 sections — Sections 2, 10, 15, and 16 require your own written answers
+
+## Folder Structure
 
 ```
 Student-Performance-Prediction/
@@ -31,88 +108,54 @@ Student-Performance-Prediction/
 ├── data_dictionary.md          # Data dictionary explaining every column
 ├── notebooks/
 │   └── Student_Performance_Prediction.ipynb   # Jupyter notebook (16 sections)
-├── screenshots/                # Screenshots for the report (capture these)
+├── screenshots/                # Folder for 4 required screenshots
 ├── reports/
-│   └── technical_report_structure.md   # Structure for the 3-5 page report
+│   └── technical_report.md     # Technical report (3-5 pages)
 ├── README.md                   # This file
-└── requirements.txt            # Python dependencies
+├── requirements.txt            # Python dependencies
+└── .gitignore                  # Git ignore rules
 ```
 
-## How to Run
+## Model Evaluation Results
 
-1. Open the project folder in VS Code (or your preferred editor).
-2. Create and activate a virtual environment:
+**Actual results from running the notebook:**
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
+| Metric | Value |
+|--------|-------|
+| Accuracy | 0.60 |
+| Precision (Fail class) | 0.54 |
+| Recall (Fail class) | 0.54 |
 
-3. Install the required dependencies:
+**Confusion matrix:** `[[7, 6], [6, 11]]`
 
-```powershell
-pip install -r requirements.txt
-```
+**Confusion matrix breakdown (labels: Pass, Fail):**
+- True Negatives (Pass predicted as Pass): 11
+- False Positives (Pass predicted as Fail): 6
+- False Negatives (Fail predicted as Pass): 6
+- True Positives (Fail predicted as Fail): 7
 
-4. Launch Jupyter Notebook:
+## GitHub Repository Link
 
-```powershell
-jupyter notebook
-```
+**Repository:** https://github.com/mugishaalvin112-tech/ML-project.git
 
-5. Open `notebooks/Student_Performance_Prediction.ipynb` and run the cells
-   from top to bottom.
+## Author Information
 
-## Notebook Sections
-
-The notebook is divided into 16 sections:
-
-1. Project Title and Introduction
-2. Research Questions (write your own answers)
-3. Dataset Collection
-4. Data Dictionary
-5. Importing Libraries
-6. Loading the Dataset
-7. Data Inspection
-8. Data Preprocessing
-9. Basic Statistical Analysis
-10. Data Visualization
-11. Model Development
-12. Model Training
-13. Model Prediction
-14. Model Evaluation
-15. Limitations (write your own)
-16. Conclusion (write your own)
-
-Every code block has a Markdown explanation before it. Sections 2, 10,
-15, and 16 include spaces for you to write your own answers and interpretations.
-
-## Dataset
-
-The dataset (`data/students.csv`) contains 150 fictional student records with
-these columns: `attendance_rate`, `study_hours`, `previous_score`,
-`assignment_completion`, `class_participation`, and `final_result` (Pass/Fail).
-
-## Model Results (actual, from running the notebook)
-
-- Accuracy: 0.60
-- Confusion matrix: [[7, 6], [6, 11]]
-- Precision (Fail class): 0.54
-- Recall (Fail class): 0.54
-
-## Screenshots to Capture
-
-Capture these four screenshots from the running notebook:
-
-1. **Data cleaning** — Section 8 output (missing values, duplicates check)
-2. **One visualization** — any chart from Section 10
-3. **Model training** — Section 12 output (training/testing record counts)
-4. **Evaluation results** — Section 14 output (accuracy, confusion matrix, precision, recall)
+**Course:** L5 Software Development (SOD)  
+**Project:** Vacation Innovation Challenge — Project One  
+**Student Name:** _________________________________  
+**Student ID:** _________________________________  
+**Date:** _________________________________  
 
 ## Limitations
 
-- The dataset is relatively small and synthetic.
-- Some important factors affecting performance are not included.
+- The dataset is relatively small and synthetic (150 records).
+- Some important factors affecting performance are not included (motivation, health, teaching quality, parental support).
 - The dataset may not represent every school or student.
 
-This project is for educational purposes only.
+## Important Notice About the Data
+
+The dataset used in this project is **synthetic** and generated for **educational demonstration purposes only**. It is **not real student evidence** and should not be treated as actual academic data. No student names or identification numbers are included as model features.
+
+---
+
+*This project is for educational purposes only.*
