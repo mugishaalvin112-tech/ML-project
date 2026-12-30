@@ -108,9 +108,10 @@ Student-Performance-Prediction/
 ├── data_dictionary.md          # Data dictionary explaining every column
 ├── notebooks/
 │   └── Student_Performance_Prediction.ipynb   # Jupyter notebook (16 sections)
-├── screenshots/                # Folder for 4 required screenshots (NOT YET CAPTURED)
+├── screenshots/                # Folder for 4 required screenshots (capture from notebook)
 ├── reports/
-│   └── technical_report.md     # Technical report (markdown — export to PDF before submission)
+│   ├── technical_report.md     # Technical report (markdown)
+│   └── technical_report.pdf    # Technical report (PDF)
 ├── README.md                   # This file
 ├── requirements.txt            # Python dependencies
 └── .gitignore                  # Git ignore rules
@@ -159,16 +160,15 @@ Student-Performance-Prediction/
 | Jupyter Notebook (`notebooks/Student_Performance_Prediction.ipynb`) | Complete — runs end-to-end |
 | Dataset CSV (`data/students.csv`) | Complete — 150 synthetic records |
 | Data Dictionary (`data_dictionary.md`) | Complete |
-| Technical Report (`reports/technical_report.md`) | Markdown complete — **must be exported to PDF** |
-| Screenshots (`screenshots/`) | **NOT YET CAPTURED** — see screenshot guide |
+| Technical Report (`reports/technical_report.pdf`) | Complete — PDF generated |
+| Screenshots (`screenshots/`) | **NOT YET CAPTURED** — run notebook and capture |
 | README.md | Complete |
 | GitHub Repository | Pushed |
 
 ### Pending Before Submission
 
-1. **Export the technical report to PDF:** Open `reports/technical_report.md` in a Markdown editor and save/export as PDF. Place it in `reports/`.
-2. **Capture 4 genuine screenshots:** Run the notebook and capture screenshots from Sections 8, 10, 12, and 14. Save them in `screenshots/`.
-3. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
+1. **Capture 4 genuine screenshots:** Run the notebook and capture screenshots from Sections 8, 10, 12, and 14. Save them in `screenshots/`.
+2. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
 
 ## Important Notice About the Data
 The dataset used in this project is **synthetic** and generated for **educational demonstration purposes only**. It is **not real student evidence** and should not be treated as actual academic data. No student names or identification numbers are included as model features.
