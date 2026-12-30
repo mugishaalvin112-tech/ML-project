@@ -97,7 +97,7 @@ jupyter notebook
 
 1. Open `notebooks/Student_Performance_Prediction.ipynb`
 2. Run all cells from top to bottom
-3. The notebook has 16 sections — Sections 2, 10, 15, and 16 require your own written answers
+3. The notebook has 16 sections — all sections are complete with filled-in answers.
 
 ## Folder Structure
 
@@ -150,7 +150,7 @@ Four genuine screenshots captured from the running Jupyter Notebook are organize
 
 **Confusion matrix:** `[[7, 6], [6, 11]]`
 
-**Confusion matrix breakdown (labels: Pass, Fail):**
+**Confusion matrix breakdown (labels: Fail, Pass):**
 - True Negatives (Pass predicted as Pass): 11
 - False Positives (Pass predicted as Fail): 6
 - False Negatives (Fail predicted as Pass): 6
@@ -185,11 +185,6 @@ Four genuine screenshots captured from the running Jupyter Notebook are organize
 | Screenshots (`screenshots/`) | Complete — 4 folders with code/output images |
 | README.md | Complete |
 | GitHub Repository | Pushed |
-
-### Pending Before Submission
-
-1. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
-2. **Optional:** Review and rewrite draft answers in Sections 2, 10, 15, and 16.
 
 ## Important Notice About the Data
 The dataset used in this project is **synthetic** and generated for **educational demonstration purposes only**. It is **not real student evidence** and should not be treated as actual academic data. No student names or identification numbers are included as model features.
