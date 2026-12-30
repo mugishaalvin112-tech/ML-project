@@ -1,196 +1,118 @@
 # Student Performance Prediction System
 
-## Project Description
+A simple, beginner-friendly machine learning project that predicts whether a
+student is likely to PASS or FAIL using academic and attendance information.
 
-The Student Performance Prediction System is a complete, reproducible machine
-learning project designed to predict student academic performance (Pass or
-Fail) based on academic and attendance information such as study hours,
-attendance rate, previous score, assignments completed, sleep hours, and
-internet access. The system helps educators and institutions identify students
-who may need additional support and intervene early.
-
-This project covers the full machine learning lifecycle: synthetic dataset
-generation, data inspection and preprocessing, exploratory visualization,
-model training and comparison, model evaluation, saved-model prediction, and
-a presentation-ready Jupyter notebook.
+This project was built for an L5 Software Development (SOD) Vacation Innovation
+Challenge. It uses only simple Python code that is easy to read, understand,
+modify, and explain to a teacher.
 
 ## Important Notice About the Data
 
 The dataset used in this project is **synthetic** and generated for
-**educational demonstration purposes only**. It is **not real student
-evidence** and should not be treated as actual academic data. No student
-names or identification numbers are included.
+**educational demonstration purposes only**. It is **not real student evidence**
+and should not be treated as actual academic data. No student names or
+identification numbers are included as model features.
 
 ## Technologies Used
 
-- **Language:** Python 3.12
-- **Data Processing:** pandas, numpy
-- **Data Visualization:** matplotlib, seaborn
-- **Machine Learning:** scikit-learn, joblib
-- **Development & Notebooks:** jupyter, nbconvert
-
-## Installation Instructions
-
-1. Open the project folder in VS Code (or your preferred editor).
-
-2. Create and activate the virtual environment:
-
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
-
-3. Upgrade pip:
-
-   ```powershell
-   python -m pip install --upgrade pip
-   ```
-
-4. Install the required dependencies:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-## How to Run the Project
-
-### Option 1: Run the full pipeline (recommended)
-
-From the project root directory, with the virtual environment activated:
-
-```powershell
-python main.py
-```
-
-This executes the complete workflow:
-1. Verifies/creates the dataset (`data/raw/students.csv`).
-2. Generates exploratory visualizations (`reports/figures/`).
-3. Loads, inspects, encodes, and splits the data.
-4. Trains Logistic Regression, Decision Tree, and Random Forest models.
-5. Evaluates and compares the models on held-out test data.
-6. Saves the best model and encoders to `models/`.
-7. Runs a prediction demonstration.
-
-### Option 2: Run the Jupyter notebook
-
-1. Ensure the virtual environment is activated.
-2. Launch Jupyter Notebook:
-
-   ```powershell
-   jupyter notebook
-   ```
-
-3. Open `notebooks/student_performance.ipynb` and run all cells from top to
-   bottom. The notebook contains all 13 sections and is suitable for academic
-   presentation.
-
-### Option 3: Use the prediction module directly
-
-```powershell
-python -m src.predict
-```
-
-This launches an interactive prompt where you can enter a student's details
-and receive a predicted performance (Pass/Fail) with a confidence estimate.
-
-## Methodology
-
-### Dataset
-
-- 150 synthetic student records saved to `data/raw/students.csv`.
-- Columns: `study_hours`, `attendance_rate`, `previous_score`,
-  `assignments_completed`, `sleep_hours`, `internet_access`, `final_score`,
-  `performance`.
-- Target variable: `performance` (Pass/Fail).
-- **Passing threshold:** `final_score >= 50` out of 100 (documented
-  assumption).
-- **Data leakage prevention:** `final_score` directly determines the target
-  label, so it is **excluded** from the model feature matrix and is never used
-  as a model input.
-- No missing values and no duplicate records in the dataset.
-
-### Preprocessing
-
-- Categorical variable `internet_access` (Yes/No) is label-encoded to 0/1.
-- Target `performance` (Pass/Fail) is encoded to numeric labels (Fail=0, Pass=1).
-- Feature matrix `X` uses six features:
-  `study_hours`, `attendance_rate`, `previous_score`,
-  `assignments_completed`, `sleep_hours`, `internet_access`.
-- Stratified train/test split (80/20) with a fixed `random_state` so results
-  are reproducible and class distribution is preserved.
-
-### Models Compared
-
-- Logistic Regression (with StandardScaler in a Pipeline)
-- Decision Tree Classifier
-- Random Forest Classifier
-
-All models are wrapped in scikit-learn Pipelines to prevent data leakage and
-ensure consistent inference. The best model is selected by **F1-score** (not
-accuracy alone) because the classes are imbalanced.
-
-### Evaluation Metrics
-
-Accuracy, precision, recall, F1-score, confusion matrix, and classification
-report are all computed from actual model predictions on the held-out test
-data. Nothing is hardcoded or invented.
+- **Language:** Python 3
+- **Data Processing:** pandas, NumPy
+- **Data Visualization:** Matplotlib
+- **Machine Learning:** scikit-learn
+- **Development Environment:** Jupyter Notebook (or Google Colab)
 
 ## Project Structure
 
 ```
 Student-Performance-Prediction/
-├── .venv/                 # Virtual environment (created locally)
 ├── data/
-│   ├── raw/
-│   │   └── students.csv   # Synthetic dataset (150 records)
-│   └── processed/         # (reserved for processed datasets)
-├── models/
-│   ├── best_model.pkl     # Trained best model pipeline
-│   ├── feature_encoder.pkl# Fitted categorical feature encoder
-│   └── target_encoder.pkl # Fitted target label encoder
+│   └── students.csv            # Student dataset (synthetic, 150 records)
+├── data_dictionary.md          # Data dictionary explaining every column
 ├── notebooks/
-│   └── student_performance.ipynb   # Presentation-ready Jupyter notebook
+│   └── Student_Performance_Prediction.ipynb   # Jupyter notebook (16 sections)
+├── screenshots/                # Screenshots for the report (capture these)
 ├── reports/
-│   └── figures/           # Saved EDA and evaluation charts
-├── src/
-│   ├── __init__.py        # Package marker
-│   ├── data_generator.py  # Synthetic dataset generation
-│   ├── data_preprocessing.py # Loading, cleaning, encoding, splitting
-│   ├── visualization.py   # Exploratory data visualization
-│   ├── model_training.py  # Model training pipelines
-│   ├── model_evaluation.py # Metrics, confusion matrix, comparison charts
-│   └── predict.py         # Prediction module (CLI + API)
-├── app/                   # Reserved for future application code
-├── main.py                # Entry point (runs the full pipeline)
-├── requirements.txt       # Python dependencies
-├── README.md              # Project documentation
-└── .gitignore             # Git ignore rules
+│   └── technical_report_structure.md   # Structure for the 3-5 page report
+├── README.md                   # This file
+└── requirements.txt            # Python dependencies
 ```
 
-## Results (from a representative run)
+## How to Run
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|-------|----------|-----------|--------|----------|
-| Logistic Regression | 0.9000 | 0.9565 | 0.9167 | 0.9362 |
-| Random Forest | 0.8333 | 0.8800 | 0.9167 | 0.8980 |
-| Decision Tree | 0.6667 | 0.7917 | 0.7917 | 0.7917 |
+1. Open the project folder in VS Code (or your preferred editor).
+2. Create and activate a virtual environment:
 
-Logistic Regression was selected as the best-performing model (by F1-score).
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-*Note: Exact metrics may vary slightly because the dataset is regenerated
-with a fixed random seed; the ranking is stable.*
+3. Install the required dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+4. Launch Jupyter Notebook:
+
+```powershell
+jupyter notebook
+```
+
+5. Open `notebooks/Student_Performance_Prediction.ipynb` and run the cells
+   from top to bottom.
+
+## Notebook Sections
+
+The notebook is divided into 16 sections:
+
+1. Project Title and Introduction
+2. Research Questions (write your own answers)
+3. Dataset Collection
+4. Data Dictionary
+5. Importing Libraries
+6. Loading the Dataset
+7. Data Inspection
+8. Data Preprocessing
+9. Basic Statistical Analysis
+10. Data Visualization
+11. Model Development
+12. Model Training
+13. Model Prediction
+14. Model Evaluation
+15. Limitations (write your own)
+16. Conclusion (write your own)
+
+Every code block has a Markdown explanation before it. Sections 2, 10,
+15, and 16 include spaces for you to write your own answers and interpretations.
+
+## Dataset
+
+The dataset (`data/students.csv`) contains 150 fictional student records with
+these columns: `attendance_rate`, `study_hours`, `previous_score`,
+`assignment_completion`, `class_participation`, and `final_result` (Pass/Fail).
+
+## Model Results (actual, from running the notebook)
+
+- Accuracy: 0.60
+- Confusion matrix: [[7, 6], [6, 11]]
+- Precision (Fail class): 0.54
+- Recall (Fail class): 0.54
+
+## Screenshots to Capture
+
+Capture these four screenshots from the running notebook:
+
+1. **Data cleaning** — Section 8 output (missing values, duplicates check)
+2. **One visualization** — any chart from Section 10
+3. **Model training** — Section 12 output (training/testing record counts)
+4. **Evaluation results** — Section 14 output (accuracy, confusion matrix, precision, recall)
 
 ## Limitations
 
-- The dataset is synthetic and small (150 records); results may not generalize
-  to real students.
-- Only six features are used; other factors (motivation, health, teaching
-  quality, parental support) are not captured.
-- The passing threshold (50/100) is a documented assumption, not a universal
-  standard.
-- Model predictions are estimates, not guarantees of actual academic
-  performance.
-
-## License
+- The dataset is relatively small and synthetic.
+- Some important factors affecting performance are not included.
+- The dataset may not represent every school or student.
 
 This project is for educational purposes only.
