@@ -108,7 +108,17 @@ Student-Performance-Prediction/
 ├── data_dictionary.md          # Data dictionary explaining every column
 ├── notebooks/
 │   └── Student_Performance_Prediction.ipynb   # Jupyter notebook (16 sections)
-├── screenshots/                # Folder for 4 required screenshots (capture from notebook)
+├── screenshots/                # Screenshots captured from the running notebook
+│   ├── 8_Data_Preprocessing/
+│   │   ├── code.png            # Code cell screenshot (Section 8)
+│   │   └── output.png          # Output cell screenshot (Section 8)
+│   ├── 10_Data_Visualization/
+│   │   ├── code.png            # Code cell screenshot (Section 10)
+│   │   └── output.png          # Output cell screenshot (Section 10)
+│   ├── 12_Model_Training/
+│   │   └── output.png          # Output cell screenshot (Section 12)
+│   └── 14_Model_Evaluation/
+│       └── output.png          # Output cell screenshot (Section 14)
 ├── reports/
 │   ├── technical_report.md     # Technical report (markdown)
 │   └── technical_report.pdf    # Technical report (PDF)
@@ -116,6 +126,17 @@ Student-Performance-Prediction/
 ├── requirements.txt            # Python dependencies
 └── .gitignore                  # Git ignore rules
 ```
+
+## Screenshots
+
+Four genuine screenshots captured from the running Jupyter Notebook are organized in the `screenshots/` folder:
+
+| Folder | Contents |
+|--------|----------|
+| `8_Data_Preprocessing/` | `code.png` — preprocessing code cell, `output.png` — missing values/duplicates output |
+| `10_Data_Visualization/` | `code.png` — chart code cell, `output.png` — chart images output |
+| `12_Model_Training/` | `output.png` — training results (120 train / 30 test records) |
+| `14_Model_Evaluation/` | `output.png` — evaluation results (accuracy, confusion matrix, precision, recall) |
 
 ## Model Evaluation Results
 
@@ -161,14 +182,14 @@ Student-Performance-Prediction/
 | Dataset CSV (`data/students.csv`) | Complete — 150 synthetic records |
 | Data Dictionary (`data_dictionary.md`) | Complete |
 | Technical Report (`reports/technical_report.pdf`) | Complete — PDF generated |
-| Screenshots (`screenshots/`) | **NOT YET CAPTURED** — run notebook and capture |
+| Screenshots (`screenshots/`) | Complete — 4 folders with code/output images |
 | README.md | Complete |
 | GitHub Repository | Pushed |
 
 ### Pending Before Submission
 
-1. **Capture 4 genuine screenshots:** Run the notebook and capture screenshots from Sections 8, 10, 12, and 14. Save them in `screenshots/`.
-2. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
+1. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
+2. **Optional:** Review and rewrite draft answers in Sections 2, 10, 15, and 16.
 
 ## Important Notice About the Data
 The dataset used in this project is **synthetic** and generated for **educational demonstration purposes only**. It is **not real student evidence** and should not be treated as actual academic data. No student names or identification numbers are included as model features.
