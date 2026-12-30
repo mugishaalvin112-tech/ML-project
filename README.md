@@ -108,9 +108,9 @@ Student-Performance-Prediction/
 ├── data_dictionary.md          # Data dictionary explaining every column
 ├── notebooks/
 │   └── Student_Performance_Prediction.ipynb   # Jupyter notebook (16 sections)
-├── screenshots/                # Folder for 4 required screenshots
+├── screenshots/                # Folder for 4 required screenshots (NOT YET CAPTURED)
 ├── reports/
-│   └── technical_report.md     # Technical report (3-5 pages)
+│   └── technical_report.md     # Technical report (markdown — export to PDF before submission)
 ├── README.md                   # This file
 ├── requirements.txt            # Python dependencies
 └── .gitignore                  # Git ignore rules
@@ -152,8 +152,25 @@ Student-Performance-Prediction/
 - Some important factors affecting performance are not included (motivation, health, teaching quality, parental support).
 - The dataset may not represent every school or student.
 
-## Important Notice About the Data
+## Current Submission Status
 
+| Deliverable | Status |
+|-------------|--------|
+| Jupyter Notebook (`notebooks/Student_Performance_Prediction.ipynb`) | Complete — runs end-to-end |
+| Dataset CSV (`data/students.csv`) | Complete — 150 synthetic records |
+| Data Dictionary (`data_dictionary.md`) | Complete |
+| Technical Report (`reports/technical_report.md`) | Markdown complete — **must be exported to PDF** |
+| Screenshots (`screenshots/`) | **NOT YET CAPTURED** — see screenshot guide |
+| README.md | Complete |
+| GitHub Repository | Pushed |
+
+### Pending Before Submission
+
+1. **Export the technical report to PDF:** Open `reports/technical_report.md` in a Markdown editor and save/export as PDF. Place it in `reports/`.
+2. **Capture 4 genuine screenshots:** Run the notebook and capture screenshots from Sections 8, 10, 12, and 14. Save them in `screenshots/`.
+3. **Write your personal answers:** Fill in the placeholder sections in the notebook (Sections 2, 10, 15, 16) and report with your own words.
+
+## Important Notice About the Data
 The dataset used in this project is **synthetic** and generated for **educational demonstration purposes only**. It is **not real student evidence** and should not be treated as actual academic data. No student names or identification numbers are included as model features.
 
 ---
